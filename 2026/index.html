@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>North Pole Town — Xmas 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Pacifico&family=Fredoka:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="audio.js" defer></script>
+    <script src="characters.js" defer></script>
+    <script src="town.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div id="scene-container" aria-label="Interactive 3D North Pole Town"></div>
+
+    <!-- Top HUD -->
+    <header class="hud-top">
+      <div class="hud-brand">
+        <a href="../index.html" class="hud-back" aria-label="Back to all Christmas editions">
+          <span aria-hidden="true">←</span> Editions
+        </a>
+        <div class="hud-title-wrap">
+          <span class="hud-title">North Pole Town</span>
+          <span class="hud-year">2026</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-character" type="button" class="hud-pill" aria-haspopup="dialog">
+          <span id="hud-char-emoji" aria-hidden="true">🎅</span>
+          <span id="hud-char-name">Santa</span>
+          <span class="hud-pill-sub">Switch</span>
+        </button>
+
+        <div class="progress-wrap">
+          <button
+            id="btn-checklist"
+            type="button"
+            class="hud-pill hud-progress"
+            aria-expanded="false"
+            aria-controls="checklist-panel"
+          >
+            <span aria-hidden="true">✨</span>
+            <span id="hud-progress-text">0 / 9</span>
+          </button>
+
+          <aside id="checklist-panel" class="checklist-panel" aria-label="North Pole landmarks" hidden>
+            <div class="checklist-header">
+              <span>Village Landmarks</span>
+              <button id="btn-checklist-close" type="button" class="icon-mini-btn" aria-label="Close landmark list">✕</button>
+            </div>
+            <p class="checklist-hint">Tap any spot to walk straight there.</p>
+            <ul id="checklist-items" class="checklist-items"></ul>
+          </aside>
+        </div>
+
+        <button id="btn-finale" type="button" class="hud-pill hud-finale" hidden>
+          <span aria-hidden="true">🎆</span>
+          <span>Finale</span>
+        </button>
+
+        <button id="btn-audio" type="button" class="hud-pill hud-icon-only" aria-label="Mute holiday music" aria-pressed="false">
+          <span id="hud-audio-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop hover label for 3D landmarks -->
+    <div id="hover-tooltip" class="hover-tooltip" hidden></div>
+
+    <!-- Bottom interaction prompt & subtle controls hint -->
+    <div class="hud-bottom">
+      <button id="btn-interact" type="button" class="interact-prompt" hidden>
+        <span id="interact-icon" aria-hidden="true">🎄</span>
+        <span id="interact-label">Visit landmark</span>
+        <kbd class="interact-key">E</kbd>
+      </button>
+
+      <p id="controls-hint" class="controls-hint">
+        WASD / Arrows to walk • Click any landmark or snow path • Drag to orbit • Scroll to zoom
+      </p>
+    </div>
+
+    <!-- Subtle touch D-pad for coarse-pointer mobile devices -->
+    <div class="touch-pad" aria-label="Movement controls">
+      <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="Walk forward">▲</button>
+      <div class="pad-mid">
+        <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="Walk left">◀</button>
+        <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="Walk backward">▼</button>
+        <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="Walk right">▶</button>
+      </div>
+    </div>
+
+    <!-- WebGL fallback notice (hidden unless WebGL fails) -->
+    <div id="webgl-fallback" class="webgl-fallback" hidden>
+      <h2>3D View Unavailable</h2>
+      <p>Your browser couldn't start WebGL for the 3D North Pole town. Try enabling hardware acceleration or opening this page in a modern browser.</p>
+    </div>
+
+    <!-- Character selection dialog -->
+    <dialog id="character-dialog" class="np-dialog np-dialog-wide" closedby="any" aria-labelledby="character-dialog-title">
+      <div class="dialog-inner">
+        <button id="btn-char-close" type="button" class="dialog-close" aria-label="Close character picker">✕</button>
+        <p class="dialog-kicker">✨ Welcome to the 2026 Edition</p>
+        <h1 id="character-dialog-title" class="dialog-title">Choose Your North Pole Friend</h1>
+        <p class="dialog-subtitle">
+          Wander through the snowy village, visit all 9 glowing landmarks, and uncover heartfelt holiday inspiration.
+        </p>
+
+        <div id="character-grid" class="character-grid" role="group" aria-label="Playable characters"></div>
+
+        <div class="dialog-footer">
+          <button id="btn-dialog-audio" type="button" class="btn-secondary" aria-pressed="false">
+            <span aria-hidden="true">🎵</span> <span id="dialog-audio-label">Music On</span>
+          </button>
+          <button id="btn-start-explore" type="button" class="btn-primary" autofocus>
+            Explore the Town
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Landmark inspiring message dialog -->
+    <dialog id="message-dialog" class="np-dialog" closedby="any" aria-labelledby="message-dialog-title">
+      <div class="dialog-inner message-inner">
+        <button id="btn-message-close" type="button" class="dialog-close" aria-label="Close message">✕</button>
+        <div class="message-meta">
+          <span id="message-icon" class="message-icon" aria-hidden="true">🎄</span>
+          <span id="message-badge" class="message-badge">✨ New Discovery</span>
+        </div>
+        <h1 id="message-dialog-title" class="dialog-title">Landmark Title</h1>
+        <p id="message-subtitle" class="message-subtitle">Heart of the Village</p>
+
+        <blockquote id="message-body" class="message-quote"></blockquote>
+
+        <div id="message-char-note" class="character-note">
+          <span id="note-char-emoji" class="note-emoji" aria-hidden="true">🎅</span>
+          <div class="note-content">
+            <span id="note-char-label" class="note-label">Santa's Reflection</span>
+            <p id="note-char-text" class="note-text"></p>
+          </div>
+        </div>
+
+        <div class="dialog-footer dialog-footer-end">
+          <button id="btn-message-continue" type="button" class="btn-primary" autofocus>
+            Keep Exploring
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 9/9 Grand Finale dialog -->
+    <dialog id="finale-dialog" class="np-dialog" closedby="any" aria-labelledby="finale-dialog-title">
+      <div class="dialog-inner finale-inner">
+        <button id="btn-finale-close" type="button" class="dialog-close" aria-label="Close celebration">✕</button>
+        <p class="dialog-kicker">🌟 9 / 9 Landmarks Discovered</p>
+        <h1 id="finale-dialog-title" class="dialog-title">You Lit Up the Whole North Pole!</h1>
+
+        <blockquote id="finale-blessing" class="message-quote finale-quote"></blockquote>
+
+        <div class="character-note finale-note">
+          <span id="finale-char-emoji" class="note-emoji" aria-hidden="true">🎅</span>
+          <div class="note-content">
+            <span id="finale-char-label" class="note-label">A Final Wish</span>
+            <p id="finale-char-text" class="note-text"></p>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <button id="btn-launch-fireworks" type="button" class="btn-secondary">
+            <span aria-hidden="true">🎆</span> Launch Fireworks
+          </button>
+          <button id="btn-finale-continue" type="button" class="btn-primary" autofocus>
+            Keep Exploring
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

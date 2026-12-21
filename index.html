@@ -2,289 +2,1019 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Do's Yearly Xmas things</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Do's Christmas — Yearly Interactive Editions</title>
+    <meta
+      name="description"
+      content="Explore five annual interactive Christmas web experiences by DHNAM, from 2022 through the 2026 3D North Pole Town."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Pacifico&family=Fredoka:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Pacifico&family=Fredoka:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
-      * {
-        margin: 0;
-        padding: 0;
+      :root {
+        --sky-deep: #050d1e;
+        --sky-mid: #0c1d3b;
+        --sky-lift: #132a4e;
+        --surface-glass: rgba(12, 26, 52, 0.68);
+        --surface-card: rgba(14, 30, 58, 0.64);
+        --border-subtle: rgba(232, 244, 255, 0.16);
+        --border-gold: rgba(255, 215, 0, 0.42);
+        --text-main: #f0f6ff;
+        --text-muted: #b8cee6;
+        --gold: #ffd700;
+        --gold-soft: #ffe8a3;
+        --aurora: #2ef2b8;
+        --cyan: #38bdf8;
+        --crimson: #ff6b6b;
+        --radius-xl: 1.75rem;
+        --radius-lg: 1.35rem;
+        --radius-pill: 999px;
+      }
+
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
+      html {
+        color-scheme: dark;
+      }
+
       body {
-        font-family: "Fredoka", "Segoe UI", Arial, sans-serif;
-        background: linear-gradient(
-          135deg,
-          #0f2027 0%,
-          #203a43 50%,
-          #2c5364 100%
-        );
-        min-height: 100vh;
-        padding: 40px 20px;
-        position: relative;
-        overflow-x: hidden;
+        margin: 0;
+        min-block-size: 100dvb;
+        font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+        color: var(--text-main);
+        background: linear-gradient(160deg, var(--sky-deep) 0%, var(--sky-mid) 52%, var(--sky-lift) 100%);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        text-align: start;
       }
 
-      body::before {
-        content: "";
+      /* Layered aurora atmosphere */
+      .aurora-backdrop {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(
-            circle at 20% 30%,
-            rgba(255, 0, 0, 0.1) 0%,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 80% 70%,
-            rgba(0, 255, 0, 0.1) 0%,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 50% 50%,
-            rgba(255, 215, 0, 0.05) 0%,
-            transparent 50%
-          );
-        pointer-events: none;
+        inset: 0;
         z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 60% 42% at 18% 8%, rgba(46, 242, 184, 0.18), transparent 65%),
+          radial-gradient(ellipse 52% 38% at 82% 14%, rgba(56, 189, 248, 0.18), transparent 65%),
+          radial-gradient(ellipse 46% 36% at 50% 0%, rgba(167, 139, 250, 0.12), transparent 65%),
+          radial-gradient(circle at 86% 82%, rgba(255, 107, 107, 0.11), transparent 50%),
+          radial-gradient(circle at 12% 88%, rgba(255, 215, 0, 0.08), transparent 50%);
       }
 
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        position: relative;
+      #snow-canvas {
+        position: fixed;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        display: block;
         z-index: 1;
+        pointer-events: none;
       }
 
-      h1 {
+      .page-shell {
+        position: relative;
+        z-index: 2;
+        inline-size: min(100% - 2rem, 70rem);
+        margin-inline: auto;
+        padding-block: max(1.25rem, env(safe-area-inset-top)) max(3rem, env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 3.25rem;
+      }
+
+      /* ---------- Top Utility Bar & Hero ---------- */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.15rem;
+      }
+
+      .top-bar {
+        inline-size: 100%;
+        display: flex;
+        align-items: safe center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-block-end: 1.1rem;
+      }
+
+      .season-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-block: 0.45rem;
+        padding-inline: 0.95rem;
+        border-radius: var(--radius-pill);
+        background: var(--surface-glass);
+        border: 1px solid var(--border-subtle);
+        color: var(--gold-soft);
+        font-size: 0.88rem;
+        font-weight: 600;
+        backdrop-filter: blur(12px);
+      }
+
+      .snow-toggle {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding-block: 0.45rem;
+        padding-inline: 0.95rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-glass);
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .snow-toggle:hover {
+        border-color: var(--gold);
+        background: rgba(20, 42, 78, 0.85);
+      }
+
+      .snow-toggle:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      .hero-title {
+        margin: 0;
         font-family: "Mountains of Christmas", cursive;
-        text-align: center;
-        color: #fff;
-        font-size: 4em;
+        font-size: clamp(2.45rem, 1.35rem + 4.4vw, 4.75rem);
         font-weight: 700;
-        margin-bottom: 20px;
-        text-shadow: 0 0 30px rgba(255, 215, 0, 0.8),
-          0 0 60px rgba(255, 0, 0, 0.4), 3px 3px 6px rgba(0, 0, 0, 0.5),
-          -2px -2px 4px rgba(0, 255, 0, 0.3);
-        letter-spacing: 2px;
+        line-height: 1.05;
+        letter-spacing: 0.02em;
+        color: #fff;
+        text-wrap: balance;
+        text-shadow:
+          0 0 28px rgba(255, 215, 0, 0.55),
+          0 0 54px rgba(46, 242, 184, 0.22),
+          0 4px 14px rgba(0, 0, 0, 0.55);
       }
 
-      .subtitle {
+      .hero-subtitle {
+        margin: 0;
+        max-inline-size: 56ch;
         font-family: "Pacifico", cursive;
-        text-align: center;
-        color: #ffd700;
-        font-size: 1.5em;
-        margin-bottom: 50px;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        font-size: clamp(1.1rem, 0.95rem + 0.85vw, 1.55rem);
+        line-height: 1.35;
+        color: var(--gold-soft);
+        text-wrap: balance;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
       }
 
-      .editions-grid {
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+      }
+
+      /* ---------- Section Headings ---------- */
+      .section-heading-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-block-end: 1.35rem;
+      }
+
+      .section-heading {
+        margin: 0;
+        font-family: "Mountains of Christmas", cursive;
+        font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.25rem);
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--gold-soft);
+        text-wrap: balance;
+        white-space: nowrap;
+      }
+
+      .section-divider {
+        flex: 1 1 auto;
+        block-size: 1px;
+        background: linear-gradient(90deg, rgba(255, 215, 0, 0.42), rgba(232, 244, 255, 0.08));
+      }
+
+      .sr-only {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* ---------- Featured 2026 Spotlight (Container Query) ---------- */
+      .spotlight-wrap {
+        container: spotlight / inline-size;
+      }
+
+      .spotlight-card {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
-        margin-top: 50px;
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        align-items: center;
+        padding: clamp(1.5rem, 1rem + 2vw, 2.6rem);
+        border-radius: var(--radius-xl);
+        text-decoration: none;
+        color: inherit;
+        background:
+          linear-gradient(145deg, rgba(16, 38, 72, 0.86) 0%, rgba(11, 24, 48, 0.82) 100%);
+        border: 1.5px solid var(--border-gold);
+        backdrop-filter: blur(16px);
+        box-shadow:
+          0 20px 56px rgba(0, 0, 0, 0.46),
+          0 0 42px rgba(46, 242, 184, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @container spotlight (inline-size > 680px) {
+        .spotlight-card {
+          grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+          gap: 2.5rem;
+        }
+      }
+
+      .spotlight-card:hover {
+        border-color: rgba(255, 224, 130, 0.92);
+        box-shadow:
+          0 26px 68px rgba(0, 0, 0, 0.54),
+          0 0 58px rgba(46, 242, 184, 0.24),
+          0 0 32px rgba(255, 215, 0, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .spotlight-card:hover {
+          transform: translateY(-4px);
+        }
+        .spotlight-card:hover .cta-arrow {
+          transform: translateX(4px);
+        }
+      }
+
+      .spotlight-card:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      .spotlight-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        min-inline-size: 0;
+      }
+
+      .spotlight-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .latest-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding-block: 0.3rem;
+        padding-inline: 0.85rem;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(135deg, #d62839, #f59e0b);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        box-shadow: 0 4px 14px rgba(214, 40, 57, 0.35);
+      }
+
+      .spotlight-year {
+        font-family: "Mountains of Christmas", cursive;
+        font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--gold);
+      }
+
+      .spotlight-title {
+        margin: 0;
+        font-family: "Pacifico", cursive;
+        font-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+        line-height: 1.2;
+        color: #fff;
+        text-wrap: balance;
+        text-shadow: 0 2px 14px rgba(255, 107, 107, 0.32);
+      }
+
+      .spotlight-desc {
+        margin: 0;
+        max-inline-size: 58ch;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: var(--text-muted);
+        text-wrap: pretty;
+      }
+
+      .feature-chips {
+        list-style: none;
+        margin: 0.2rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        flex-wrap: balance;
+        gap: 0.5rem;
+      }
+
+      .feature-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding-block: 0.32rem;
+        padding-inline: 0.75rem;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(232, 244, 255, 0.16);
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--text-main);
+      }
+
+      .spotlight-cta {
+        margin-block-start: 0.4rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding-block: 0.78rem;
+        padding-inline: 1.45rem;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(135deg, #d62839 0%, #ef476f 100%);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        box-shadow: 0 10px 26px rgba(214, 40, 57, 0.38);
+      }
+
+      .cta-arrow {
+        display: inline-block;
+        transition: transform 0.22s ease;
+      }
+
+      .spotlight-art {
+        inline-size: 100%;
+        aspect-ratio: 3 / 2;
+        border-radius: var(--radius-lg);
+        overflow: clip;
+        border: 1px solid rgba(255, 232, 163, 0.28);
+        background: #071329;
+        box-shadow: inset 0 0 28px rgba(46, 242, 184, 0.1);
+      }
+
+      .spotlight-art svg {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .aurora-ribbon {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: aurora-sway 9s ease-in-out infinite alternate;
+        }
+        .aurora-ribbon-alt {
+          animation-duration: 12s;
+          animation-direction: alternate-reverse;
+        }
+        .twinkle-star {
+          animation: star-twinkle 4s ease-in-out infinite;
+        }
+        .twinkle-star-delay {
+          animation-delay: 1.8s;
+        }
+      }
+
+      @keyframes aurora-sway {
+        from {
+          opacity: 0.58;
+          transform: translateY(-4px) scaleY(0.95);
+        }
+        to {
+          opacity: 0.92;
+          transform: translateY(5px) scaleY(1.06);
+        }
+      }
+
+      @keyframes star-twinkle {
+        0%,
+        100% {
+          opacity: 0.45;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ---------- Past Editions Archive (Grid + Subgrid) ---------- */
+      .archive-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+
+      @media (max-width: 720px) {
+        .archive-grid {
+          grid-template-columns: 1fr;
+        }
       }
 
       .edition-card {
-        background: linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.15) 0%,
-          rgba(255, 255, 255, 0.05) 100%
-        );
-        border: 3px solid rgba(255, 215, 0, 0.4);
-        border-radius: 20px;
-        padding: 40px;
-        text-align: center;
+        --card-accent: var(--gold);
+        grid-row: span 4;
+        display: grid;
+        /* Same-cascade fallback before subgrid */
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-rows: subgrid;
+        row-gap: 0.85rem;
+        padding: 1.65rem;
+        border-radius: var(--radius-lg);
         text-decoration: none;
-        transition: all 0.4s ease;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(10px);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .edition-card::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(
-          45deg,
-          transparent,
-          rgba(255, 215, 0, 0.1),
-          transparent
-        );
-        transform: rotate(45deg);
-        transition: all 0.6s ease;
-      }
-
-      .edition-card:hover::before {
-        left: 100%;
+        color: inherit;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+        transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .edition-card:hover {
-        transform: translateY(-15px) scale(1.05);
-        box-shadow: 0 15px 50px rgba(255, 215, 0, 0.4),
-          0 0 60px rgba(255, 107, 107, 0.3);
-        border-color: rgba(255, 215, 0, 0.9);
+        border-color: color-mix(in srgb, var(--card-accent) 72%, transparent);
+        box-shadow:
+          0 18px 42px rgba(0, 0, 0, 0.45),
+          0 0 28px color-mix(in srgb, var(--card-accent) 24%, transparent);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .edition-card:hover {
+          transform: translateY(-4px);
+        }
+        .edition-card:hover .card-emoji {
+          transform: translateY(-3px) rotate(-6deg);
+        }
+        .edition-card:hover .card-link-arrow {
+          transform: translateX(4px);
+        }
+      }
+
+      .edition-card:focus-visible {
+        outline: 2.5px solid var(--card-accent);
+        outline-offset: 3px;
+      }
+
+      .accent-2025 {
+        --card-accent: #38bdf8;
+      }
+      .accent-2024 {
+        --card-accent: #2ef2b8;
+      }
+      .accent-2023 {
+        --card-accent: #ffd700;
+      }
+      .accent-2022 {
+        --card-accent: #ff6b6b;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .card-emoji {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 3.1rem;
+        block-size: 3.1rem;
+        border-radius: 1rem;
+        font-size: 1.7rem;
+        background: color-mix(in srgb, var(--card-accent) 16%, rgba(255, 255, 255, 0.05));
+        border: 1px solid color-mix(in srgb, var(--card-accent) 42%, transparent);
+        transition: transform 0.25s ease;
       }
 
       .edition-year {
         font-family: "Mountains of Christmas", cursive;
-        font-size: 3.5em;
-        color: #ffd700;
-        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5),
-          0 0 20px rgba(255, 215, 0, 0.6);
+        font-size: clamp(1.9rem, 1.55rem + 1vw, 2.55rem);
         font-weight: 700;
+        line-height: 1;
+        color: var(--card-accent);
+        text-shadow: 0 2px 14px color-mix(in srgb, var(--card-accent) 32%, transparent);
       }
 
       .edition-title {
+        margin: 0;
         font-family: "Pacifico", cursive;
-        font-size: 1.8em;
-        color: #ff6b6b;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        margin: 10px 0;
+        font-size: clamp(1.35rem, 1.15rem + 0.55vw, 1.7rem);
+        line-height: 1.25;
+        color: #fff;
+        text-wrap: balance;
       }
 
       .edition-description {
-        font-family: "Fredoka", sans-serif;
-        font-size: 1.1em;
-        color: #e8f4f8;
-        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-        line-height: 1.6;
+        margin: 0;
+        max-inline-size: 62ch;
+        font-size: 0.98rem;
+        line-height: 1.58;
+        color: var(--text-muted);
+        text-wrap: pretty;
       }
 
-      .edition-emoji {
-        font-size: 3em;
-        margin: 10px 0;
-        animation: float 3s ease-in-out infinite;
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-block-start: 0.85rem;
+        border-block-start: 1px solid rgba(232, 244, 255, 0.1);
       }
 
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0deg);
-        }
-        50% {
-          transform: translateY(-15px) rotate(10deg);
-        }
-      }
-
-      .current-badge {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        background: linear-gradient(135deg, #ff6b6b, #ffd700);
-        color: white;
-        padding: 8px 15px;
-        border-radius: 20px;
-        font-size: 0.8em;
+      .tech-tag {
+        font-size: 0.8rem;
         font-weight: 600;
-        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        color: var(--text-main);
+        padding-block: 0.25rem;
+        padding-inline: 0.7rem;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.08);
       }
 
-      footer {
+      .card-link-text {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--card-accent);
+      }
+
+      .card-link-arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+
+      /* ---------- Footer ---------- */
+      .site-footer {
         text-align: center;
-        margin-top: 80px;
-        padding: 30px;
-        color: #e8f4f8;
-        font-size: 1.2em;
+        padding-block-start: 1.5rem;
+        border-block-start: 1px solid rgba(232, 244, 255, 0.1);
+        color: var(--text-muted);
+        font-size: 0.98rem;
       }
 
-      footer a {
-        color: #ffd700;
+      .site-footer p {
+        margin: 0;
+      }
+
+      .site-footer a {
+        color: var(--gold);
         text-decoration: none;
         font-weight: 600;
-        transition: all 0.3s ease;
-        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        border-radius: 0.25rem;
+        transition: color 0.2s ease;
       }
 
-      footer a:hover {
+      .site-footer a:hover {
         color: #fff;
-        text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
-        letter-spacing: 1px;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
 
-      @media (max-width: 768px) {
-        h1 {
-          font-size: 2.5em;
-        }
-        .subtitle {
-          font-size: 1.2em;
-        }
-        .editions-grid {
-          grid-template-columns: 1fr;
-        }
+      .site-footer a:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>🎄 Do's Christmas 🎅</h1>
-      <p class="subtitle">A Journey Through the Years</p>
+    <div class="aurora-backdrop" aria-hidden="true"></div>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-      <div class="editions-grid">
-        <a href="2025/index.html" class="edition-card">
-          <span class="current-badge">⭐ LATEST</span>
-          <div class="edition-emoji">🌍</div>
-          <div class="edition-year">2025</div>
-          <div class="edition-title">Around the World</div>
-          <div class="edition-description">
-            Explore Christmas traditions from 19 countries on a beautiful 3D
-            interactive globe. Discover how the world celebrates!
+    <div class="page-shell">
+      <header class="hero">
+        <div class="top-bar">
+          <span class="season-pill">
+            <span aria-hidden="true">🎄</span>
+            <span>5 Annual Editions • 2022–2026</span>
+          </span>
+
+          <button id="btn-snow-toggle" type="button" class="snow-toggle">
+            <span aria-hidden="true">❄️</span>
+            <span id="snow-toggle-label">Pause Snow</span>
+          </button>
+        </div>
+
+        <h1 class="hero-title">Do's Christmas</h1>
+        <p class="hero-subtitle">A yearly collection of interactive holiday worlds</p>
+      </header>
+
+      <main>
+        <section aria-labelledby="featured-heading">
+          <h2 id="featured-heading" class="sr-only">Latest Edition</h2>
+
+          <div class="spotlight-wrap">
+            <a href="2026/index.html" class="spotlight-card">
+              <div class="spotlight-content">
+                <div class="spotlight-meta">
+                  <span class="latest-badge"><span aria-hidden="true">⭐</span> Latest</span>
+                  <span class="spotlight-year">2026</span>
+                </div>
+
+                <h3 class="spotlight-title">North Pole Town</h3>
+
+                <p class="spotlight-desc">
+                  Choose Santa, Rudolph, Pip the Penguin, or Jingle the Elf and wander a snowy 3D
+                  North Pole village beneath the Aurora Borealis to uncover heartfelt holiday
+                  inspiration.
+                </p>
+
+                <ul class="feature-chips" aria-label="2026 highlights">
+                  <li class="feature-chip"><span aria-hidden="true">🎅</span> 4 Characters</li>
+                  <li class="feature-chip"><span aria-hidden="true">🎄</span> 9 Landmarks</li>
+                  <li class="feature-chip"><span aria-hidden="true">🌌</span> Aurora Sky</li>
+                  <li class="feature-chip"><span aria-hidden="true">🎵</span> Music Box</li>
+                </ul>
+
+                <span class="spotlight-cta">
+                  <span>Enter North Pole Town</span>
+                  <span class="cta-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+
+              <div class="spotlight-art" aria-hidden="true">
+                <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#050d21" />
+                      <stop offset="58%" stop-color="#0f254b" />
+                      <stop offset="100%" stop-color="#193860" />
+                    </linearGradient>
+                    <linearGradient id="auroraOne" x1="0" y1="20" x2="420" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2ef2b8" stop-opacity="0" />
+                      <stop offset="28%" stop-color="#2ef2b8" stop-opacity="0.72" />
+                      <stop offset="62%" stop-color="#38bdf8" stop-opacity="0.62" />
+                      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="auroraTwo" x1="40" y1="5" x2="380" y2="95" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0" />
+                      <stop offset="42%" stop-color="#38bdf8" stop-opacity="0.58" />
+                      <stop offset="76%" stop-color="#2ef2b8" stop-opacity="0.65" />
+                      <stop offset="100%" stop-color="#2ef2b8" stop-opacity="0" />
+                    </linearGradient>
+                    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95" />
+                      <stop offset="45%" stop-color="#ffd700" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#ffd700" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffe58f" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  <rect width="420" height="280" fill="url(#skyGrad)" />
+
+                  <!-- Aurora ribbons -->
+                  <path
+                    class="aurora-ribbon"
+                    d="M-10 92 C 60 36, 145 104, 225 46 C 300 -6, 360 80, 435 30 L 435 84 C 360 128, 300 44, 225 96 C 145 154, 60 88, -10 132 Z"
+                    fill="url(#auroraOne)"
+                  />
+                  <path
+                    class="aurora-ribbon aurora-ribbon-alt"
+                    d="M-15 62 C 75 112, 165 20, 260 66 C 325 96, 375 34, 435 58 L 435 90 C 375 72, 325 128, 260 100 C 165 56, 75 142, -15 96 Z"
+                    fill="url(#auroraTwo)"
+                  />
+
+                  <!-- Stars & moon -->
+                  <circle cx="348" cy="60" r="38" fill="url(#moonGlow)" />
+                  <circle cx="348" cy="60" r="16" fill="#fff6d1" />
+                  <circle class="twinkle-star" cx="58" cy="40" r="2" fill="#fff" />
+                  <circle class="twinkle-star twinkle-star-delay" cx="122" cy="28" r="1.6" fill="#e0f2fe" />
+                  <circle class="twinkle-star" cx="188" cy="52" r="1.8" fill="#fef08a" />
+                  <circle class="twinkle-star twinkle-star-delay" cx="246" cy="30" r="1.5" fill="#fff" />
+                  <circle class="twinkle-star" cx="292" cy="76" r="1.7" fill="#e0f2fe" />
+                  <circle class="twinkle-star twinkle-star-delay" cx="84" cy="96" r="1.4" fill="#fff" />
+                  <circle class="twinkle-star" cx="388" cy="108" r="1.6" fill="#fef08a" />
+
+                  <!-- Distant snowy hills -->
+                  <path d="M0 198 Q105 152 215 188 T420 178 L420 280 L0 280 Z" fill="#1b3559" />
+                  <path d="M0 218 Q130 184 260 214 T420 202 L420 280 L0 280 Z" fill="#2c4e79" />
+
+                  <!-- Perimeter pine trees -->
+                  <g fill="#123f35">
+                    <polygon points="34,218 48,168 62,218" />
+                    <polygon points="56,222 68,180 80,222" />
+                    <polygon points="344,218 358,168 372,218" />
+                    <polygon points="370,224 384,176 398,224" />
+                  </g>
+                  <g fill="#d8ecff">
+                    <polygon points="41,192 48,168 55,192" />
+                    <polygon points="62,199 68,180 74,199" />
+                    <polygon points="351,192 358,168 365,192" />
+                    <polygon points="377,199 384,176 391,199" />
+                  </g>
+
+                  <!-- Foreground snow blanket -->
+                  <path d="M0 232 Q115 212 218 228 T420 222 L420 280 L0 280 Z" fill="#dbeafe" />
+                  <path d="M0 248 Q160 232 290 250 T420 242 L420 280 L0 280 Z" fill="#eef6ff" />
+
+                  <!-- Cozy Toy Workshop Cottage -->
+                  <g transform="translate(86, 174)">
+                    <rect x="0" y="24" width="66" height="40" rx="3" fill="#b52b3b" />
+                    <polygon points="-8,26 33,-2 74,26" fill="#1e3a34" />
+                    <polygon points="-3,22 33,-2 69,22 62,26 33,8 4,26" fill="#f0f8ff" />
+                    <rect x="46" y="0" width="10" height="16" fill="#64748b" />
+                    <circle cx="51" cy="-6" r="4" fill="#e2e8f0" opacity="0.7" />
+                    <circle cx="55" cy="-14" r="5" fill="#e2e8f0" opacity="0.45" />
+                    <circle cx="17" cy="41" r="14" fill="url(#windowGlow)" />
+                    <rect x="10" y="34" width="14" height="14" rx="2" fill="#ffd97d" />
+                    <circle cx="49" cy="41" r="14" fill="url(#windowGlow)" />
+                    <rect x="42" y="34" width="14" height="14" rx="2" fill="#ffd97d" />
+                    <rect x="28" y="42" width="10" height="22" rx="1" fill="#5c3823" />
+                  </g>
+
+                  <!-- Small snowy post office -->
+                  <g transform="translate(274, 184)">
+                    <rect x="0" y="20" width="54" height="34" rx="3" fill="#36558f" />
+                    <polygon points="-6,22 27,-2 60,22" fill="#1e293b" />
+                    <polygon points="-2,19 27,-2 56,19 50,22 27,6 4,22" fill="#f0f8ff" />
+                    <circle cx="14" cy="35" r="11" fill="url(#windowGlow)" />
+                    <rect x="9" y="30" width="10" height="10" rx="1.5" fill="#ffd97d" />
+                    <circle cx="40" cy="35" r="11" fill="url(#windowGlow)" />
+                    <rect x="35" y="30" width="10" height="10" rx="1.5" fill="#ffd97d" />
+                    <rect x="23" y="38" width="8" height="16" rx="1" fill="#d62839" />
+                  </g>
+
+                  <!-- Central Grand North Pole Tree -->
+                  <g transform="translate(210, 128)">
+                    <rect x="-7" y="96" width="14" height="18" fill="#5c3823" />
+                    <polygon points="0,42 -36,100 36,100" fill="#145a3d" />
+                    <polygon points="0,24 -28,74 28,74" fill="#186a49" />
+                    <polygon points="0,6 -20,46 20,46" fill="#1e7d57" />
+                    <!-- Star topper -->
+                    <circle cx="0" cy="2" r="14" fill="url(#moonGlow)" />
+                    <polygon points="0,-8 3,-1 10,0 4,5 6,12 0,8 -6,12 -4,5 -10,0 -3,-1" fill="#ffd700" />
+                    <!-- Festive ornaments -->
+                    <circle cx="-14" cy="86" r="3" fill="#ff6b6b" />
+                    <circle cx="12" cy="88" r="3" fill="#ffd700" />
+                    <circle cx="0" cy="76" r="2.8" fill="#38bdf8" />
+                    <circle cx="-10" cy="60" r="2.6" fill="#ffd700" />
+                    <circle cx="11" cy="58" r="2.6" fill="#2ef2b8" />
+                    <circle cx="-5" cy="36" r="2.4" fill="#ff6b6b" />
+                    <circle cx="6" cy="38" r="2.4" fill="#fef08a" />
+                  </g>
+
+                  <!-- Subtle glowing path & gift boxes -->
+                  <path d="M210 242 C210 258, 175 268, 152 280 L268 280 C245 268, 210 258, 210 242 Z" fill="#bfd7f2" opacity="0.65" />
+                  <rect x="180" y="232" width="12" height="10" rx="1.5" fill="#d62839" />
+                  <rect x="226" y="234" width="10" height="9" rx="1.5" fill="#2a9d8f" />
+                  <rect x="195" y="236" width="9" height="8" rx="1.5" fill="#ffd700" />
+                </svg>
+              </div>
+            </a>
           </div>
-        </a>
+        </section>
 
-        <a href="2024/index.html" class="edition-card">
-          <div class="edition-emoji">🐸</div>
-          <div class="edition-year">2024</div>
-          <div class="edition-title">Missile Toad</div>
-          <div class="edition-description">
-            A fun Christmas game! Catch the missile toads and compete on the
-            leaderboard. Ho-ho-ho!
+        <section aria-labelledby="archive-heading">
+          <div class="section-heading-row">
+            <h2 id="archive-heading" class="section-heading">Past Editions</h2>
+            <div class="section-divider" aria-hidden="true"></div>
           </div>
-        </a>
 
-        <a href="2023/index.html" class="edition-card">
-          <div class="edition-emoji">✨</div>
-          <div class="edition-year">2023</div>
-          <div class="edition-title">Magic Light</div>
-          <div class="edition-description">
-            Use the magic light cursor to reveal hidden Christmas messages.
-            Beautiful snowfall animations included!
+          <div class="archive-grid">
+            <a href="2025/index.html" class="edition-card accent-2025">
+              <div class="card-top">
+                <span class="card-emoji" aria-hidden="true">🌍</span>
+                <span class="edition-year">2025</span>
+              </div>
+              <h3 class="edition-title">Around the World</h3>
+              <p class="edition-description">
+                Explore Christmas traditions from 19 countries on an interactive 3D globe. Drag to
+                spin and click markers to discover how the world celebrates.
+              </p>
+              <div class="card-footer">
+                <span class="tech-tag">Three.js 3D</span>
+                <span class="card-link-text">
+                  <span>Open Edition</span>
+                  <span class="card-link-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="2024/index.html" class="edition-card accent-2024">
+              <div class="card-top">
+                <span class="card-emoji" aria-hidden="true">🐸</span>
+                <span class="edition-year">2024</span>
+              </div>
+              <h3 class="edition-title">Missile Toad</h3>
+              <p class="edition-description">
+                A playful holiday twist on &ldquo;under the mistletoe&rdquo;&mdash;catch the missile
+                toads, rack up your score, and climb the live leaderboard.
+              </p>
+              <div class="card-footer">
+                <span class="tech-tag">Arcade • Firebase</span>
+                <span class="card-link-text">
+                  <span>Open Edition</span>
+                  <span class="card-link-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="2023/index.html" class="edition-card accent-2023">
+              <div class="card-top">
+                <span class="card-emoji" aria-hidden="true">✨</span>
+                <span class="edition-year">2023</span>
+              </div>
+              <h3 class="edition-title">Magic Light</h3>
+              <p class="edition-description">
+                Sweep a glowing magic lantern cursor across the winter night to uncover hidden
+                Christmas messages amidst gentle animated snowfall.
+              </p>
+              <div class="card-footer">
+                <span class="tech-tag">Interactive Canvas</span>
+                <span class="card-link-text">
+                  <span>Open Edition</span>
+                  <span class="card-link-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="2022/index.html" class="edition-card accent-2022">
+              <div class="card-top">
+                <span class="card-emoji" aria-hidden="true">🎅</span>
+                <span class="edition-year">2022</span>
+              </div>
+              <h3 class="edition-title">Santa's Journey</h3>
+              <p class="edition-description">
+                The original edition featuring festive Santa animations, a rotating Christmas globe,
+                classic holiday carols, and playful ho-ho-ho sound moments.
+              </p>
+              <div class="card-footer">
+                <span class="tech-tag">Festive Audio</span>
+                <span class="card-link-text">
+                  <span>Open Edition</span>
+                  <span class="card-link-arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
           </div>
-        </a>
+        </section>
+      </main>
 
-        <a href="2022/index.html" class="edition-card">
-          <div class="edition-emoji">🎅</div>
-          <div class="edition-year">2022</div>
-          <div class="edition-title">Santa's Journey</div>
-          <div class="edition-description">
-            Interactive Santa animations with festive music and ho-ho-ho sounds.
-            Click around to celebrate!
-          </div>
-        </a>
-      </div>
-
-      <footer>
+      <footer class="site-footer">
         <p>
-          Made with ❤️ by <a href="https://dhnam.me" target="_blank">DHNAM</a>
+          Made with <span aria-hidden="true">❤️</span> by
+          <a href="https://dhnam.me" target="_blank" rel="noopener noreferrer">DHNAM</a>
         </p>
       </footer>
     </div>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById("snow-canvas");
+        const toggleBtn = document.getElementById("btn-snow-toggle");
+        const toggleLabel = document.getElementById("snow-toggle-label");
+        if (!canvas || !toggleBtn || !toggleLabel) return;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          toggleBtn.hidden = true;
+          return;
+        }
+
+        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let isRunning = !motionQuery.matches;
+        let rafId = null;
+        let width = 0;
+        let height = 0;
+        const flakeCount = 72;
+        const flakes = [];
+
+        function seedFlakes() {
+          flakes.length = 0;
+          for (let i = 0; i < flakeCount; i += 1) {
+            flakes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: 1 + Math.random() * 2.4,
+              vy: 0.35 + Math.random() * 0.85,
+              vx: (Math.random() - 0.5) * 0.35,
+              alpha: 0.25 + Math.random() * 0.55,
+              phase: Math.random() * Math.PI * 2,
+            });
+          }
+        }
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          seedFlakes();
+          drawFrame(0, false);
+        }
+
+        function drawFrame(timeSec, advance) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < flakes.length; i += 1) {
+            const f = flakes[i];
+            if (advance) {
+              f.y += f.vy;
+              f.x += f.vx + Math.sin(timeSec * 0.7 + f.phase) * 0.25;
+              if (f.y > height + 6) {
+                f.y = -6;
+                f.x = Math.random() * width;
+              }
+              if (f.x < -6) f.x = width + 6;
+              if (f.x > width + 6) f.x = -6;
+            }
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(236, 245, 255, " + f.alpha.toFixed(3) + ")";
+            ctx.fill();
+          }
+        }
+
+        function updateToggleUI() {
+          toggleLabel.textContent = isRunning ? "Pause Snow" : "Play Snow";
+        }
+
+        function loop(nowMs) {
+          if (!isRunning || document.hidden) {
+            rafId = null;
+            return;
+          }
+          drawFrame(nowMs * 0.001, true);
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function syncPlayback() {
+          updateToggleUI();
+          if (isRunning && !document.hidden) {
+            if (rafId === null) {
+              rafId = requestAnimationFrame(loop);
+            }
+          } else if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        toggleBtn.addEventListener("click", function () {
+          isRunning = !isRunning;
+          syncPlayback();
+        });
+
+        document.addEventListener("visibilitychange", syncPlayback);
+        window.addEventListener("resize", resize);
+
+        if (typeof motionQuery.addEventListener === "function") {
+          motionQuery.addEventListener("change", function (event) {
+            isRunning = !event.matches;
+            syncPlayback();
+          });
+        }
+
+        resize();
+        syncPlayback();
+      })();
+    </script>
   </body>
 </html>

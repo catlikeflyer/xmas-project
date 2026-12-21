@@ -1,0 +1,253 @@
+(function () {
+  window.NorthPole = window.NorthPole || {};
+
+  const CHARACTERS = {
+    santa: {
+      id: "santa",
+      name: "Santa",
+      fullName: "Santa Claus",
+      emoji: "🎅",
+      accentColor: "#d7263d",
+      softColor: "#ff6b6b",
+      speed: 7.2,
+      tagline: "Spreading warmth, wonder & generosity",
+      noteLabel: "Santa's Reflection",
+      voiceIntro: "Ho ho ho! Let us wander through the snow and find a little warmth at every corner.",
+    },
+    reindeer: {
+      id: "reindeer",
+      name: "Reindeer",
+      fullName: "Rudolph",
+      emoji: "🦌",
+      accentColor: "#e09f3e",
+      softColor: "#ffd166",
+      speed: 8.6,
+      tagline: "Guiding hearts through bright winter skies",
+      noteLabel: "Rudolph's Spark",
+      voiceIntro: "My nose is glowing extra bright tonight—follow the starlight and let's explore!",
+    },
+    penguin: {
+      id: "penguin",
+      name: "Penguin",
+      fullName: "Pip the Penguin",
+      emoji: "🐧",
+      accentColor: "#0ea5e9",
+      softColor: "#7dd3fc",
+      speed: 7.4,
+      tagline: "Waddling with joy & endless curiosity",
+      noteLabel: "Pip's Waddle Thought",
+      voiceIntro: "Waddle waddle! The North Pole looks magical tonight. Let's visit every glowing spot!",
+    },
+    elf: {
+      id: "elf",
+      name: "Elf",
+      fullName: "Jingle the Elf",
+      emoji: "🧝",
+      accentColor: "#14b8a6",
+      softColor: "#5eead4",
+      speed: 8.0,
+      tagline: "Crafting little moments of everyday magic",
+      noteLabel: "Jingle's Cheer",
+      voiceIntro: "Bells are ringing and cocoa is steaming! Every landmark holds a special wish for you.",
+    },
+  };
+
+  const LANDMARKS = [
+    {
+      id: "tree",
+      title: "The Grand North Pole Tree",
+      subtitle: "Heart of the Village",
+      icon: "🎄",
+      x: 0,
+      z: 0,
+      colliderRadius: 3.0,
+      interactRadius: 6.4,
+      accentColor: "#ffd700",
+      animationType: "tree",
+      message:
+        "Even the smallest light has the power to push back the longest winter night. You don't have to shine like a star for the whole world—being a warm glow for the people around you is more than enough.",
+      characterNotes: {
+        santa: "Every ornament on this tree reminds me that the brightest wishes are never wrapped in paper—they're carried in kind hearts.",
+        reindeer: "From high above the clouds, this tree is the first sparkle that tells us we're almost home.",
+        penguin: "I still can't reach the top star, so I just tilt my head back and enjoy how pretty it makes the snow look!",
+        elf: "We hung a hundred lights together, and somehow every single one shines a little brighter when shared.",
+      },
+    },
+    {
+      id: "workshop",
+      title: "Santa's Toy Workshop",
+      subtitle: "Where Care Becomes Magic",
+      icon: "🏠",
+      x: 0,
+      z: -16,
+      colliderRadius: 4.5,
+      interactRadius: 7.6,
+      accentColor: "#ff6b6b",
+      animationType: "workshop",
+      message:
+        "What you craft with patience and love leaves a mark far longer than you realize. In a hurried world, your quiet effort, your thoughtfulness, and the care you put into small things are true gifts.",
+      characterNotes: {
+        santa: "The finest work inside these walls isn't the woodwork or paint—it's the joy tucked into every stitch and bow.",
+        reindeer: "Sometimes I peek through the frosted window and marvel at how steady hands build such big smiles.",
+        penguin: "I volunteered to test the sled-shaped rocking horses. Quality control is very serious business!",
+        elf: "Even when the sawdust piles up, humming a carol together turns hard work into our favorite memory.",
+      },
+    },
+    {
+      id: "signpost",
+      title: "North Pole Signpost",
+      subtitle: "Every Direction Holds Wonder",
+      icon: "🧭",
+      x: 10,
+      z: -8,
+      colliderRadius: 1.3,
+      interactRadius: 4.8,
+      accentColor: "#fbbf24",
+      animationType: "signpost",
+      message:
+        "When the path ahead feels uncertain, remember you don't need the whole map—just the courage to take the next honest step. Wherever your compass leads in 2027, joy can meet you along the way.",
+      characterNotes: {
+        santa: "Every sign points somewhere far away, yet the journey always feels shortest when you travel with gratitude.",
+        reindeer: "Wind shifts and clouds roll in, so trust the steady light inside you—it knows the way forward.",
+        penguin: "Whether the arrow says left, right, or south toward warmer beaches, I'm happy to waddle along for the adventure.",
+        elf: "I polished the brass brackets myself! A clear direction helps, and a curious heart makes any detour worthwhile.",
+      },
+    },
+    {
+      id: "cocoa",
+      title: "Hot Cocoa & Gingerbread Stand",
+      subtitle: "Warmth Between Adventures",
+      icon: "☕",
+      x: -12,
+      z: -8,
+      colliderRadius: 2.8,
+      interactRadius: 5.8,
+      accentColor: "#f59e0b",
+      animationType: "cocoa",
+      message:
+        "Rest is not a reward you have to earn at the end of exhaustion—it is part of what keeps your spirit glowing. Pause, breathe in something warm, and let yourself be cared for too.",
+      characterNotes: {
+        santa: "Extra marshmallows are non-negotiable after a long night of checking lists twice.",
+        reindeer: "The cinnamon steam drifts all the way to the stable and instantly makes the frost feel gentler.",
+        penguin: "I like mine lukewarm with a tiny gingerbread friend perched on the rim for company.",
+        elf: "Secret recipe: a pinch of nutmeg, a swirl of whipped cream, and a few unhurried minutes with someone you appreciate.",
+      },
+    },
+    {
+      id: "pond",
+      title: "Starlight Frozen Pond",
+      subtitle: "Mirror of the Aurora",
+      icon: "⛸️",
+      x: 16,
+      z: 4,
+      colliderRadius: 4.0,
+      interactRadius: 7.2,
+      accentColor: "#38bdf8",
+      animationType: "pond",
+      message:
+        "Grace doesn't mean never slipping—it means learning to laugh, find your balance, and keep gliding forward even when the ice feels brand new. You are stronger and steadier than you give yourself credit for.",
+      characterNotes: {
+        santa: "Watching the aurora shimmer across this ice reminds me how beautifully stillness and motion can dance together.",
+        reindeer: "My hooves wobble a bit at first, but once you relax into the glide, it feels just like flying close to earth.",
+        penguin: "Finally, my specialty! Belly-sliding across fresh ice is guaranteed to turn any heavy day into giggles.",
+        elf: "Every swirl we carve fades by morning, so enjoy the moment while it sparkles right beneath your feet.",
+      },
+    },
+    {
+      id: "sleigh",
+      title: "Reindeer Sleigh & Stable",
+      subtitle: "Ready for Bold Journeys",
+      icon: "🛷",
+      x: -17,
+      z: 5,
+      colliderRadius: 4.2,
+      interactRadius: 7.4,
+      accentColor: "#ef4444",
+      animationType: "sleigh",
+      message:
+        "Big dreams rarely take flight alone. Lean on the friends who pull alongside you, celebrate their strength as well as your own, and trust that when you lift off together, no night sky is too wide.",
+      characterNotes: {
+        santa: "I may hold the reins, but it's the heart and teamwork of my companions that carry us around the world.",
+        reindeer: "No matter how steep the climb or chilly the gust, running shoulder-to-shoulder makes the whole sky feel lighter.",
+        penguin: "One day I'll borrow a scarf and hitch a ride in the front seat—just to wave at the constellations!",
+        elf: "We waxed the golden runners until they sang. Here's to smooth takeoffs and hopeful horizons ahead.",
+      },
+    },
+    {
+      id: "postoffice",
+      title: "North Pole Post Office",
+      subtitle: "Letters Carried by Starlight",
+      icon: "📮",
+      x: 11,
+      z: 14,
+      colliderRadius: 3.4,
+      interactRadius: 6.6,
+      accentColor: "#60a5fa",
+      animationType: "postoffice",
+      message:
+        "A single kind word sent today can stay tucked inside someone's heart all year long. Don't wait for a perfect occasion to tell the people you cherish how much they mean to you.",
+      characterNotes: {
+        santa: "My favorite letters aren't lists of things—they're notes from people wishing good days for someone else.",
+        reindeer: "Even the lightest postcard feels mighty when you realize how much hope is folded inside it.",
+        penguin: "I stamped every envelope with an extra snowflake seal, just so whoever opens it smiles twice.",
+        elf: "Sorted by zip code, tied with ribbon, and sprinkled with encouragement—ready to travel straight to a grateful heart!",
+      },
+    },
+    {
+      id: "snowman",
+      title: "Jolly Snowman Plaza",
+      subtitle: "Keep Your Sense of Wonder",
+      icon: "⛄",
+      x: -11,
+      z: 14,
+      colliderRadius: 2.1,
+      interactRadius: 5.5,
+      accentColor: "#5eead4",
+      animationType: "snowman",
+      message:
+        "Growing older should never mean outgrowing delight. Let yourself be amused by silly scarves, enchanted by falling snow, and open to the simple joy of laughing until your cheeks turn rosy.",
+      characterNotes: {
+        santa: "A good laugh is like fresh snow on a quiet lane—it softens everything and makes the world sparkle anew.",
+        reindeer: "He tried to race me once. He didn't move an inch, and yet he still looked prouder than anyone in the square!",
+        penguin: "We share the exact same fashion sense: cozy scarf, bright eyes, and zero worries about looking fancy.",
+        elf: "Every winter we roll three snowballs together and rediscover that magic starts with a bit of playful imagination.",
+      },
+    },
+    {
+      id: "bell",
+      title: "Wishing Bell Gazebo",
+      subtitle: "Echoes of Peace & Hope",
+      icon: "🔔",
+      x: 0,
+      z: 18,
+      colliderRadius: 3.1,
+      interactRadius: 6.4,
+      accentColor: "#fde047",
+      animationType: "bell",
+      message:
+        "As this season turns toward 2027, carry peace in your shoulders, gratitude in your memory, and renewed strength in your stride. May the year ahead answer your quietest wishes with gentle surprises.",
+      characterNotes: {
+        santa: "Listen closely after the chime fades—the calm that lingers is the promise of brighter mornings ahead.",
+        reindeer: "That golden note carries all the way past the ridge, echoing hope to every traveler still out in the snow.",
+        penguin: "I made a wish for warm friendships, slippery slides, and plenty of starry nights just like this one.",
+        elf: "Ring it once for everything you weathered this year, and let the sound welcome a kinder, brighter tomorrow.",
+      },
+    },
+  ];
+
+  const FINALE_MESSAGES = {
+    title: "You Lit Up the Whole North Pole!",
+    blessing:
+      "You visited every glowing corner of the village and awakened the spirit of 2026. Wherever the coming year carries you, remember what you gathered here tonight: your warmth matters, your small kindnesses ripple outward, rest is worthy, and hope is always within reach. Wishing you a peaceful, joyful Christmas and a radiant 2027.",
+    characterClosing: {
+      santa: "Ho ho ho! Thank you for walking the village with me. May your home and heart stay glowing all year long.",
+      reindeer: "Look up—the aurora is dancing just for you! Here's to bold flights and bright guiding lights in 2027.",
+      penguin: "That was the best winter waddle ever! Keep sliding into new days with curiosity, giggles, and wonder.",
+      elf: "Every bell is ringing and every lantern is shining at full sparkle. You brought the real magic to town tonight!",
+    },
+  };
+
+  window.NorthPole.CHARACTERS = CHARACTERS;
+  window.NorthPole.LANDMARKS = LANDMARKS;
+  window.NorthPole.FINALE_MESSAGES = FINALE_MESSAGES;
+})();

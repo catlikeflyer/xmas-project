@@ -4,6 +4,20 @@ A collection of interactive Christmas web experiences created annually by [DHNAM
 
 ## 🎅 Editions
 
+### 2026 - North Pole Town ⭐ LATEST
+Explore a magical 3D snowy North Pole village beneath the Aurora Borealis powered by Three.js. Pick your holiday companion and visit 9 interactive landmarks to uncover heartfelt inspiring messages and trigger a festive fireworks finale.
+
+**Features:**
+- 4 playable 3D characters: Santa, Reindeer (Rudolph), Penguin (Pip), and Elf (Jingle)
+- 9 interactive landmarks with unique animations and tailored inspiring messages
+- Hybrid movement: WASD / Arrow keys, touch D-pad, click/tap to walk, orbit camera & landmark checklist
+- Toggleable Web Audio music-box chimes and sound effects
+- Discovery tracker (`0 / 9`) with a fireworks & Aurora Borealis finale celebration
+
+[View 2026 Edition →](2026/index.html)
+
+---
+
 ### 2022 - Santa's Journey
 Interactive Santa animations with festive music, sound effects, and ho-ho-ho moments. Click on images and text to trigger Christmas carols and animations.
 
@@ -43,7 +57,7 @@ A playful twist on "Under the Mistletoe" - an interactive Christmas game where y
 
 ---
 
-### 2025 - Around the World ⭐ LATEST
+### 2025 - Around the World
 Explore Christmas traditions from 19 countries around the world on a beautiful 3D interactive globe powered by Three.js.
 
 **Features:**
